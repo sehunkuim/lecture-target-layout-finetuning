@@ -1,0 +1,99 @@
+{
+  "mAP@[.5:.95]": 0.696,
+  "AP@.50": 0.7395,
+  "AP@.75": 0.7016,
+  "AP_small": 1.0,
+  "AP_medium": 0.8435,
+  "AP_large": 0.6763,
+  "AR@100": 0.8567,
+  "per_class": {
+    "paragraph_title": {
+      "AP": 0.7816,
+      "gt_boxes": 32
+    },
+    "image": {
+      "AP": 0.3467,
+      "gt_boxes": 18
+    },
+    "text": {
+      "AP": 0.7159,
+      "gt_boxes": 72
+    },
+    "number": {
+      "AP": 1.0,
+      "gt_boxes": 7
+    },
+    "abstract": {
+      "AP": NaN,
+      "gt_boxes": 0
+    },
+    "content": {
+      "AP": NaN,
+      "gt_boxes": 0
+    },
+    "figure_title": {
+      "AP": 0.1267,
+      "gt_boxes": 3
+    },
+    "formula": {
+      "AP": 0.7992,
+      "gt_boxes": 31
+    },
+    "table": {
+      "AP": 0.9564,
+      "gt_boxes": 4
+    },
+    "reference": {
+      "AP": NaN,
+      "gt_boxes": 0
+    },
+    "doc_title": {
+      "AP": 0.7855,
+      "gt_boxes": 7
+    },
+    "footnote": {
+      "AP": NaN,
+      "gt_boxes": 0
+    },
+    "header": {
+      "AP": 0.7713,
+      "gt_boxes": 30
+    },
+    "algorithm": {
+      "AP": 0.323,
+      "gt_boxes": 11
+    },
+    "footer": {
+      "AP": 1.0,
+      "gt_boxes": 21
+    },
+    "seal": {
+      "AP": NaN,
+      "gt_boxes": 0
+    },
+    "chart": {
+      "AP": 0.745,
+      "gt_boxes": 3
+    },
+    "formula_number": {
+      "AP": NaN,
+      "gt_boxes": 0
+    },
+    "aside_text": {
+      "AP": NaN,
+      "gt_boxes": 0
+    },
+    "reference_content": {
+      "AP": NaN,
+      "gt_boxes": 0
+    }
+  },
+  "_meta": {
+    "model": "PP-DocLayout_plus-L",
+    "tag": "baseline",
+    "threshold": 0.05,
+    "merge_mode": "union",
+    "val_images": 39,
+    "val_gt_boxes": 239
+  }
+}

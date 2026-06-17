@@ -1,0 +1,7 @@
+# 임시 export 전용 config: 파인튜닝 config 상속 + eval_size=null
+# (eval_size 가 설정되면 HybridEncoder 가 dygraph 캐시 pos_embed 를 쓰는데
+#  Paddle 3.2 PIR to_static 트레이싱과 충돌 → null 로 그래프 내 재계산. 800x800 동일값)
+_BASE_: [
+  '/home/sehun/project/layout_finetuning/source/configs/rtdetr_finetune_v1.yml',
+]
+eval_size: null

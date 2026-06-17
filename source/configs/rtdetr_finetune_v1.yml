@@ -1,0 +1,86 @@
+# PP-DocLayout_plus-L(=RT-DETR-L HGNetV2-L, 20cls) 강의자료 파인튜닝
+_BASE_: [
+  '/home/sehun/miniconda3/envs/ocr/lib/python3.12/site-packages/paddlex/repo_manager/repos/PaddleDetection/configs/rtdetr/rtdetr_hgnetv2_l_6x_coco.yml',
+]
+
+# --- 가중치: 백본 SSLD 대신 PP-DocLayout_plus-L 전체 가중치에서 출발(파인튜닝) ---
+pretrain_weights: /home/sehun/project/layout_finetuning/pretrained/PP-DocLayout_plus-L_pretrained.pdparams
+weights: /home/sehun/project/layout_finetuning/output/finetune_v1/model_final
+
+num_classes: 20
+eval_size: [800, 800]      # PP-DocLayout 원본 입력크기와 동일
+epoch: 20
+log_iter: 50
+snapshot_epoch: 2
+find_unused_parameters: True
+metric: COCO
+
+# --- 데이터셋 (COCO) ---
+TrainDataset:
+  name: COCODataSet
+  image_dir: images
+  anno_path: annotations/instance_train.json
+  dataset_dir: /home/sehun/project/layout_finetuning/dataset/layout_lecture
+  data_fields: ['image', 'gt_bbox', 'gt_class', 'is_crowd']
+
+EvalDataset:
+  name: COCODataSet
+  image_dir: images
+  anno_path: annotations/instance_val.json
+  dataset_dir: /home/sehun/project/layout_finetuning/dataset/layout_lecture
+  allow_empty: true
+
+TestDataset:
+  name: ImageFolder
+  anno_path: annotations/instance_val.json
+  dataset_dir: /home/sehun/project/layout_finetuning/dataset/layout_lecture
+
+# --- Reader: 입력 800 으로 (원본 모델과 정렬) ---
+TrainReader:
+  batch_transforms:
+    - BatchRandomResize: {target_size: [640, 672, 704, 736, 768, 800, 800, 800, 832, 864], random_size: True, random_interp: True, keep_ratio: False}
+    - NormalizeImage: {mean: [0., 0., 0.], std: [1., 1., 1.], norm_type: none}
+    - NormalizeBox: {}
+    - BboxXYXY2XYWH: {}
+    - Permute: {}
+  batch_size: 2
+  shuffle: true
+  drop_last: true
+  collate_batch: false
+
+EvalReader:
+  sample_transforms:
+    - Decode: {}
+    - Resize: {target_size: [800, 800], keep_ratio: False, interp: 2}
+    - NormalizeImage: {mean: [0., 0., 0.], std: [1., 1., 1.], norm_type: none}
+    - Permute: {}
+  batch_size: 4
+
+TestReader:
+  inputs_def:
+    image_shape: [3, 800, 800]
+  sample_transforms:
+    - Decode: {}
+    - Resize: {target_size: [800, 800], keep_ratio: False, interp: 2}
+    - NormalizeImage: {mean: [0., 0., 0.], std: [1., 1., 1.], norm_type: none}
+    - Permute: {}
+  batch_size: 1
+
+# --- 파인튜닝: 낮은 일정한 lr, 짧은 warmup ---
+LearningRate:
+  base_lr: 0.0001
+  schedulers:
+  - !PiecewiseDecay
+    gamma: 1.0
+    milestones: [100]
+    use_warmup: true
+  - !LinearWarmup
+    start_factor: 0.001
+    steps: 100
+
+OptimizerBuilder:
+  clip_grad_by_norm: 0.1
+  regularizer: false
+  optimizer:
+    type: AdamW
+    weight_decay: 0.0001

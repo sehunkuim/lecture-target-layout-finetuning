@@ -1,0 +1,39 @@
+# 대용량/비소스 산출물 제외
+PDFs/
+models/
+pretrained/
+dataset/
+output/
+.ls_venv/
+.label_studio_data/
+
+# 이미지/가중치
+outputs/images/
+outputs/review_viz/
+outputs/compare_before_after/
+*.pdparams
+*.pdopt
+*.pdema
+*.pdstates
+*.pdmodel
+*.pdiparams
+*.pdiparams.info
+
+# 잡파일
+__pycache__/
+*.pyc
+outputs/*.html
+outputs/img_server.log
+outputs/label_studio_server.log
+outputs/paddledet_install.log
+outputs/outputs_build.log
+
+# 포함할 것: source/, report/(그래프+before_after), outputs/benchmark/*.json,
+#            outputs/train_finetune_v1.log, *.md
+!outputs/benchmark/
+!outputs/train_finetune_v1.log
+
+# 중간 산출물(예측 raw) 제외
+outputs/label_studio/
+outputs/coco/
+outputs_build.log
